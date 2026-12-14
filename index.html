@@ -4,7 +4,15 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta name="color-scheme" content="light dark"/>
-<link rel="icon" href="data:,"/>
+<link rel="manifest" href="/manifest.webmanifest"/>
+<meta name="theme-color" content="#101214"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="FORJA BULAT"/>
+<link rel="icon" href="/favicon.ico" sizes="any"/>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"/>
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/>
 <title>FORJA BULAT — Herrería y muebles de acero en CDMX</title>
 <meta name="description" content="FORJA BULAT: taller de herrería en Iztapalapa, CDMX. Catálogo completo de Mercado Libre: ménsulas, repisas, muebles y cocina. La compra, el pago y el envío se hacen en Mercado Libre. Muebles, barandales y techos a medida por WhatsApp."/>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -223,7 +231,7 @@ footer{background:var(--brand);color:var(--brand-ink)}
   <div class="wrap">
     <div class="header-in">
       <button class="logo" onclick="showView('inicio')" aria-label="FORJA BULAT — ir a Inicio">
-        <span class="logo-mark">FB</span>
+        <img class="logo-mark" src="/icon-192.png" alt="FORJA BULAT" width="42" height="42"/>
         <span><b>FORJA BULAT</b><small>Acero · Iztapalapa, CDMX</small></span>
       </button>
       <form class="search" onsubmit="doSearch(event)">
@@ -591,6 +599,7 @@ function sendQuote(e){
   toast('Abriendo WhatsApp del taller…');
 }
 renderGrids();
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});}
 </script>
 </body>
 </html>
