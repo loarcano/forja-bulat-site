@@ -1,4 +1,4 @@
-const CACHE = 'forja-bulat-v1';
+const CACHE = 'forja-bulat-v2-fb';
 const CORE = ['/', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
